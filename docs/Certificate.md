@@ -99,6 +99,8 @@ try {
 }
 ```
 
+>NOTA: se a leitura falhar com `digital envelope routines::unsupported`, o PFX usa cifras antigas. Veja [Conversão de PFX legado](Certificate/LegacyPfx.md).
+
 ## writePfx($password):string
 
 Esse método permite que o PFX seja recriado com base em sua chave pública, privada e irá incluir toda a cadeia de certificação, se fornecida.
