@@ -22,6 +22,13 @@ class CertificateException extends \RuntimeException implements ExceptionInterfa
         return new static('Impossivel abrir o certificado, ' . static::getOpenSSLError());
     }
 
+    public static function unableToConvert()
+    {
+        return new self(
+            'Impossivel converter o certificado, verifique a senha e o arquivo PFX, ' . static::getOpenSSLError()
+        );
+    }
+
     public static function signContent()
     {
         return new static(
