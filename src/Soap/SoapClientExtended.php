@@ -25,19 +25,25 @@ class SoapClientExtended extends SoapClient
      * @param string $location
      * @param string $action
      * @param int $version
-     * @param int $oneWay
-     * @return string
+     * @param bool $oneWay
+     * @param string|null $uriParserClass only available since PHP 8.5
+     * @return string|null
      */
     #[\ReturnTypeWillChange]
-    public function __doRequest($request, $location, $action, $version, $oneWay = 0)
+    public function __doRequest($request, $location, $action, $version, $oneWay = false, $uriParserClass = null)
     {
         $search = [":ns1","ns1:","\n","\r"];
-        return parent::__doRequest(
+        $args = [
             str_replace($search, '', $request),
             $location,
             $action,
             $version,
-            $oneWay
-        );
+            (bool) $oneWay
+        ];
+        // The parent method only accepts this argument since PHP 8.5
+        if (PHP_VERSION_ID >= 80500) {
+            $args[] = $uriParserClass;
+        }
+        return parent::__doRequest(...$args);
     }
 }
