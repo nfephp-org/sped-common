@@ -83,6 +83,13 @@ class Strings
                 str_contains($input, '&#39;'))
             ) {
                 $input = str_replace('&', ' &amp; ', $input);
+            } else {
+                //keeps the existing entities and escapes only the isolated &
+                $input = preg_replace(
+                    '/&(?!(?:amp|lt|gt|quot|apos|#[0-9]+|#x[0-9a-fA-F]+);)/',
+                    ' &amp; ',
+                    $input
+                );
             }
         }
         //& isolated, less than, greater than, quotation marks and apostrophes

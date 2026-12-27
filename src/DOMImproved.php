@@ -180,12 +180,27 @@ class DOMImproved extends DOMDocument
         } elseif ($obrigatorio && ($content === null || $content === '') && !$force) {
             $this->errors[] = "Preenchimento Obrigatório! [$name] $descricao";
         }
-        $content = (string) $content;
-        $content = trim($content);
+        $content = self::escapeAmpersand(trim((string) $content));
         if ($obrigatorio || $content !== '' || $force) {
             $temp = $this->createElement($name, $content);
             $parent->appendChild($temp);
         }
+    }
+
+    /**
+     * Converte em &amp; somente o "&" que não inicia uma entidade válida em XML
+     * Sem isso createElement() descarta o conteúdo da tag. As entidades já existentes
+     * são mantidas, pois os valores podem ter sido tratados antes pela classe Strings
+     * @param string $content
+     * @return string
+     */
+    private static function escapeAmpersand(string $content): string
+    {
+        return (string) preg_replace(
+            '/&(?!(?:amp|lt|gt|quot|apos|#[0-9]+|#x[0-9a-fA-F]+);)/',
+            '&amp;',
+            $content
+        );
     }
 
     /**
